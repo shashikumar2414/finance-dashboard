@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appContainer" class="app-container">
+    <aside class="sidebar">
+      <h2 class="logo">Financial Management</h2>
+      <nav>
+        <ul>
+          <li class="active" onclick="scrollToSection('dashboard')">Dashboard</li>
+          <li onclick="scrollToSection('transactions')">Transactions</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar" id="dashboard">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle-small">Clean transaction management with Admin Mode.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="addUserBtn" class="add-btn">+ Add User</button>
+          <select id="userSelector" class="user-selector">
+            <option value="" disabled selected>Select user</option>
+          </select>
+          <div class="profile-display">
+            <span class="profile-icon">👤</span>
+            <span id="userDisplay" class="username">No user selected</span>
+            <button id="deleteUserBtn" class="delete-user-btn" title="Delete user" aria-label="Delete user">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+          <div class="toggle-control">
+            <label class="switch">
+              <input type="checkbox" id="adminToggle" />
+              <span class="slider"></span>
+            </label>
+            <span id="adminLabel">User</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="cards">
+        <article class="card">
+          <h3>Total Balance</h3>
+          <p id="balanceValue" class="card-value">Rs0</p>
+        </article>
+        <article class="card">
+          <h3>Income</h3>
+          <p id="incomeValue" class="card-value income-text">Rs0</p>
+        </article>
+        <article class="card">
+          <h3>Expenses</h3>
+          <p id="expenseValue" class="card-value expense-text">Rs0</p>
+        </article>
+      </section>
+
+      <section class="transactions" id="transactions">
+        <div class="transactions-header">
+          <h2>Transactions</h2>
+          <button id="addTransactionBtn" class="add-btn admin-only">+ Add Transaction</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="transaction-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th class="admin-only">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="insights" id="insights">
+        <div class="insight-box insights-summary">
+          <h3>📊 Insights & Analysis</h3>
+          <ul id="insightsList" class="insights-list">
+            <li>No insights available</li>
+          </ul>
+        </div>
+        <div class="insight-box">
+          <h3>Balance Trend</h3>
+          <canvas id="balanceTrendChart" width="600" height="300"></canvas>
+        </div>
+        <div class="insight-box">
+          <h3>Spending Breakdown</h3>
+          <canvas id="spendingChart" width="600" height="300"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
